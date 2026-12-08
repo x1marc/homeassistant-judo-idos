@@ -270,7 +270,11 @@ class MyJudoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return MyJudoOptionsFlow()
 
 
-class MyJudoOptionsFlow(config_entries.OptionsFlow):
+class MyJudoOptionsFlow(config_entries.OptionsFlowWithReload):
+    # WithReload applies changed options by reloading the entry. Do NOT add an
+    # update listener as well: HA forbids it together with this class and with
+    # async_update_reload_and_abort (reauth/reconfigure) from 2026.12 on.
+    #
     # Note: do NOT define __init__ and store config_entry yourself — since
     # HA 2024.11 `self.config_entry` is provided automatically by the base
     # class. Storing it manually is deprecated/removed in newer versions.

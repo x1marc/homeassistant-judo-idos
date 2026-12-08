@@ -4,7 +4,6 @@ from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -12,7 +11,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_SERIAL, DOMAIN
-from .coordinator import MyJudoCoordinator
+from .coordinator import MyJudoConfigEntry, MyJudoCoordinator
 
 # Below this mineral-solution level (%) the warning turns on.
 _LOW_LEVEL_THRESHOLD = 10
@@ -20,10 +19,10 @@ _LOW_LEVEL_THRESHOLD = 10
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: MyJudoConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    coordinator: MyJudoCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     serial = entry.data[CONF_SERIAL]
     async_add_entities([MyJudoProblemBinarySensor(coordinator, serial)])
 

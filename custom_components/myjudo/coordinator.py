@@ -5,6 +5,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
@@ -56,10 +57,16 @@ def _sum_values(raw) -> int | None:
         return None
 
 
+type MyJudoConfigEntry = ConfigEntry[MyJudoCoordinator]
+
+
 class MyJudoCoordinator(DataUpdateCoordinator):
+    config_entry: MyJudoConfigEntry
+
     def __init__(
         self,
         hass: HomeAssistant,
+        entry: MyJudoConfigEntry,
         username: str,
         password: str,
         serial: str,
@@ -68,6 +75,7 @@ class MyJudoCoordinator(DataUpdateCoordinator):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=entry,
             name=DOMAIN,
             update_interval=timedelta(minutes=scan_interval_minutes),
         )

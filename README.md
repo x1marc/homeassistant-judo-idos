@@ -202,6 +202,11 @@ JUDO-Log-Zeilen (`grep JUDO`) mit anhängen.
 
 ## Changelog
 
+- **1.15.2** – **Fix:** *Neu anmelden* und *Neu konfigurieren* nutzten eine Art des
+  Neuladens, die Home Assistant ab 2026.12 nicht mehr unterstützt. **Fix:** Die
+  Seriennummer stand im Diagnose-Download noch im Titel des Eintrags und ist jetzt
+  auch dort entfernt. Intern: Umstellung auf `entry.runtime_data` und automatische
+  Tests für Einrichtung, Anmeldung und Optionen.
 - **1.15.1** – **Fix:** ein während eines Serverausfalls erzeugtes Repair-Issue
   (`data_fetch_failed`) blieb nach einem Neustart/Reload hängen, weil die
   Erholungs-Löschung am zurückgesetzten In-Memory-Flag hing. Es wird jetzt bei

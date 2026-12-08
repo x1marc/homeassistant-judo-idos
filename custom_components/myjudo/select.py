@@ -1,24 +1,23 @@
 from __future__ import annotations
 
 from homeassistant.components.select import SelectEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_SERIAL, DOMAIN
-from .coordinator import MyJudoCoordinator
+from .coordinator import MyJudoConfigEntry, MyJudoCoordinator
 
 CONCENTRATION_OPTIONS = ["minimal", "normal", "maximal"]
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: MyJudoConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    coordinator: MyJudoCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     serial = entry.data[CONF_SERIAL]
     async_add_entities([MyJudoConcentrationSelect(coordinator, serial)])
 
