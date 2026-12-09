@@ -121,6 +121,10 @@
     "data_fetch_failed": {
       "title": "JUDO i-dos – data fetch disrupted",
       "description": "The data fetch failed {count} times in a row.\n\nLast error: {error}\n\nThe integration will try again at the next interval."
+    },
+    "replaced_by_local": {
+      "title": "JUDO i-dos: switch to the local integration",
+      "description": "This cloud integration is no longer developed. Its successor **JUDO i-dos local** talks to the i-dos directly on your network: no JUDO account, no internet, the water flow arrives instantly and the JUDO cloud's Sunday maintenance does not matter.\n\nInstall it with HACS, set it up (it is usually discovered automatically), move your dashboards and automations to the new entities, then delete this integration. Guide: {url}"
     }
   }
 }

@@ -9,7 +9,7 @@ import pytest
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.myjudo.const import DOMAIN
@@ -93,3 +93,23 @@ async def test_diagnostics_hide_personal_data(
     text = json.dumps(result, default=str)
     for secret in (USER_INPUT["username"], USER_INPUT["password"], SERIAL):
         assert secret not in text
+
+
+async def test_replaced_by_local_issue(
+    hass: HomeAssistant,
+    issue_registry: ir.IssueRegistry,
+    mock_judo: AsyncMock,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """A repair issue points to the local integration until the entry is removed."""
+    mock_config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    issue = issue_registry.async_get_issue(DOMAIN, "replaced_by_local")
+    assert issue is not None
+    assert issue.learn_more_url.endswith("/homeassistant-judo-idos-local")
+
+    assert await hass.config_entries.async_remove(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert issue_registry.async_get_issue(DOMAIN, "replaced_by_local") is None

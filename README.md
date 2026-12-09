@@ -9,6 +9,19 @@
   <a href="https://buymeacoffee.com/x1marc"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60"></a>
 </p>
 
+> [!WARNING]
+> **Diese Cloud-Integration wird nicht mehr weiterentwickelt.** Nachfolgerin ist
+> **[JUDO i-dos local](https://github.com/x1marc/homeassistant-judo-idos-local)**:
+> direkt im Heimnetz, ohne JUDO-Konto und ohne Internet, der Durchfluss kommt
+> sofort, und die Sonntags-Wartung der JUDO-Cloud spielt keine Rolle. Ab v1.16.0
+> erinnert ein Hinweis unter *Einstellungen → Reparaturen* daran.
+> Umstieg: [Anleitung (Deutsch)](https://github.com/x1marc/homeassistant-judo-idos-local/blob/main/README.de.md#umstieg-von-der-cloud-integration)
+> · [Guide (English)](https://github.com/x1marc/homeassistant-judo-idos-local#switching-from-the-cloud-integration)
+>
+> **This cloud integration is no longer developed.** Its successor is
+> **[JUDO i-dos local](https://github.com/x1marc/homeassistant-judo-idos-local)**:
+> local on your network, no JUDO account, no internet, instant water flow.
+
 HACS-kompatible Custom Integration, die Verbrauchs- und Statusdaten eines
 **JUDO i-dos** Dosiergeräts über die JUDO-Cloud (OptiSoft-Relay) in Home
 Assistant einbindet.
@@ -201,6 +214,14 @@ Issues und Pull Requests sind willkommen! Bitte bei Fehlern die
 JUDO-Log-Zeilen (`grep JUDO`) mit anhängen.
 
 ## Changelog
+
+### 1.16.0
+
+- **Diese Integration ist abgelöst** durch
+  [JUDO i-dos local](https://github.com/x1marc/homeassistant-judo-idos-local)
+  (lokal, ohne Cloud und Konto). Ein Hinweis unter *Einstellungen → Reparaturen*
+  erklärt den Umstieg. Er verschwindet, wenn diese Integration gelöscht wird.
+  Sonst ändert sich nichts; die Integration läuft weiter wie bisher.
 
 - **1.15.2** – **Fix:** *Neu anmelden* und *Neu konfigurieren* nutzten eine Art des
   Neuladens, die Home Assistant ab 2026.12 nicht mehr unterstützt. **Fix:** Die

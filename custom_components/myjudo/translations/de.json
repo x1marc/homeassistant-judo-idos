@@ -121,6 +121,10 @@
     "data_fetch_failed": {
       "title": "JUDO i-dos – Datenabruf gestört",
       "description": "Der Datenabruf ist {count}× in Folge fehlgeschlagen.\n\nLetzter Fehler: {error}\n\nDie Integration versucht es beim nächsten Intervall erneut."
+    },
+    "replaced_by_local": {
+      "title": "JUDO i-dos: Wechsel zur lokalen Integration",
+      "description": "Diese Cloud-Integration wird nicht mehr weiterentwickelt. Die Nachfolgerin **JUDO i-dos local** spricht direkt im Heimnetz mit dem i-dos: kein JUDO-Konto, kein Internet, der Wasserdurchfluss kommt sofort und die Sonntags-Wartung der JUDO-Cloud spielt keine Rolle.\n\nIn HACS installieren, einrichten (wird meist automatisch gefunden), Dashboards und Automationen auf die neuen Entitäten umstellen und danach diese Integration löschen. Anleitung: {url}"
     }
   }
 }
